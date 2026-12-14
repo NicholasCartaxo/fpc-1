@@ -13,14 +13,26 @@ public class Main {
         
         Buffer buffer = new Buffer();
         
+        Thread[] producers = new Thread[numProducers];
+        Thread[] consumers = new Thread[numConsumers];
+
         for (int i = 1; i <= numProducers; i++) {
-            Producer producer = new Producer(i, buffer, maxItemsPerProducer, producingTime);
-            producer.produce();
+            producers[i-1] = new Producer(i, buffer, maxItemsPerProducer, producingTime);
+            producers[i-1].start();
         }
         
         for (int i = 1; i <= numConsumers; i++) {
-            Consumer consumer = new Consumer(i, buffer, consumingTime);
-            consumer.process();
+            consumers[i-1] = new Consumer(i, buffer, consumingTime);
+            consumers[i-1].start();
         }
+
+        for(Thread p : producers) {
+            try {
+                p.join();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+
     }
 }

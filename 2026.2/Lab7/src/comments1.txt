@@ -1,0 +1,6 @@
+Ambas as implementações possuem o mesmo comportamento na prática, também possuindo códigos muito parecidos. A principal diferença é que na etapa 2,
+com ReentrantLock e Condition, há mais 2 condições no lock, permitindo que consumidores esperem por uma condição e produtores esperem
+por outra. Assim, quando um produtor adiciona um objeto, apenas os consumidores serão notificados, e quando um consumidor liberar um espaço,
+apenas os produtores serão notificados, evitando que threads sejam acordadas desnecessariamente (quando sua condição ainda é falsa).
+Já na etapa 1, como o synchronized se sincroniza com exatamente 1 objeto por vez, não é possível separar essas condições. Assim, quando há
+uma notificação, todas as threads que estavam esperando são acordadas, mesmo que sua condição ainda seja falsa.
